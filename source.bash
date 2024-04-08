@@ -1,5 +1,6 @@
-source "$HOME/.giusebar-bash-config/aliases.bash"
-source "$HOME/.giusebar-bash-config/snapcraft_here.bash"
+source "$HOME/giusebar-bash-config/aliases.bash"
+source "$HOME/giusebar-bash-config/snapcraft_here.bash"
+source "$HOME/giusebar-bash-config/snap_install.bash"
 
 ## pretty git prompt
 if [ -f "$HOME/.bash-git-prompt/gitprompt.sh" ]; then
