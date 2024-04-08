@@ -1,0 +1,11 @@
+[user]
+	email = giuseppe.barbieri@canonical.com
+	name = Giuseppe Barbieri
+	signingkey = 61FA8AD108FCE12EFC5EBE470757ABE511D441B7
+
+[url "git+ssh://giusebar18@git.launchpad.net/"]
+        insteadof = lp:
+[commit]
+	gpgsign = true
+[core]
+	editor = code --wait
