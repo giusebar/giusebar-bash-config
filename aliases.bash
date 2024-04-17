@@ -1,6 +1,7 @@
 alias bd="cd $OLDPWD"
 alias lh='ls -d .* --color=auto'
 alias lt='ls --human-readable --size -1 -S --classify'
+alias lgr='ls | grep'
 alias gh='history|grep'
 alias isinstalled='dpkg -l | grep'
 
@@ -18,6 +19,25 @@ new_docker() {
     docker run $name_string -it --network=host -e DISPLAY -e QT_X11_NO_MITSHM=1 -e LOCAL_USER_ID=$(id -u) -v /tmp/.X11-unix:/tmp/.X11-unix:rw $1 bash
 }
 
+## easily add my ssh keys to a docker
+add_docker_key()
+{
+    docker cp ~/.ssh/id_rsa $1:/home/user/.ssh
+    docker cp ~/.ssh/id_rsa.pub $1:/home/user/.ssh
+
+    docker exec $1 sh -c 'echo hello >>  /home/user/.ssh/authorized_keys'
+
+    docker exec $1 echo eval "$(ssh-agent -s)"
+    docker exec $1 sleep 1
+    docker exec $1 ssh-add
+}
+
+## multipass ssh key for X forwarding
+multipass_setx()
+{
+	multipass exec $1 -- bash -c "echo `cat ~/.ssh/id_rsa.pub` >> ~/.ssh/authorized_keys"
+}
+
 ## work prodstack access
 alias ps5="ssh giusebar@robotics-bastion-ps5"
 alias ps6="ssh giusebar@robotics-bastion-ps6"
@@ -33,6 +53,7 @@ snap_commands() {
     echo "$commands_content"
 }
 alias snapcraft_experimental="SNAPCRAFT_ENABLE_EXPERIMENTAL_EXTENSIONS=1 snapcraft"
+alias snapcraft_here_experimental="SNAPCRAFT_ENABLE_EXPERIMENTAL_EXTENSIONS=1 snapcraft_here"
 
 # Extracts any archive(s) (if unp isn't installed)
 extract () {
