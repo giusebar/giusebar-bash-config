@@ -1,12 +1,21 @@
+## setup bash-git-prompt
 git clone https://github.com/magicmonty/bash-git-prompt.git ~/.bash-git-prompt --depth=1
 
-sudo apt update && install terminator
+## setup lazygit
+LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | grep -Po '"tag_name": "v\K[^"]*')
+curl -Lo lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/latest/download/lazygit_${LAZYGIT_VERSION}_Linux_x86_64.tar.gz"
+tar xf lazygit.tar.gz lazygit
+sudo mv lazygit /usr/bin/lg
 
+# setup terminator
+sudo apt update && apt install terminator
 mkdir -p ~/.config/terminator
 cp ~/giusebar-bash-config/terminator_config ~/.config/terminator/config
 
+# setup gitconfig
 if ! [ -e ~/.gitconfig ]; then
     ln -s  ~/giusebar-bash-config/.gitconfig ~/
 fi
 
+# source stuff
 echo "source ~/giusebar-bash-config/source.bash" >> ~/.bashrc

@@ -38,6 +38,18 @@ multipass_setx()
 	multipass exec $1 -- bash -c "echo `cat ~/.ssh/id_rsa.pub` >> ~/.ssh/authorized_keys"
 }
 
+## clean up multipass snapcraft leftover
+multipass_snapcraft_clean() {
+    instances=$(multipass list --format csv | tail -n +2 | cut -d ',' -f 1)
+
+    while IFS= read -r instance; do
+        if [[ "$instance" == "snapcraft-"* ]]; then
+            echo "Deleting $instance..."
+            multipass delete --purge "$instance"
+        fi
+    done <<< "$instances"
+}
+
 ## work prodstack access
 alias ps5="ssh giusebar@robotics-bastion-ps5"
 alias ps6="ssh giusebar@robotics-bastion-ps6"
