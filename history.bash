@@ -15,3 +15,5 @@ PROMPT_COMMAND='history -a'
 
 # Allow ctrl-S for history navigation (with ctrl-R)
 stty -ixon
+
+bind '"\C-r": "\C-a hstr -- \C-j"'

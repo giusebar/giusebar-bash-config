@@ -8,7 +8,7 @@ function snapcraft_here {
     while [ $go == 1 ]
     do
 	count=$(pwd | grep -c '/snap/')
-	end=$(pwd | grep -c snap$)
+	end=$(pwd | grep -c /snap$)
 	if [ $count == 0 ] && [ $end == 0 ]
 	then
 	    go=0

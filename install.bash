@@ -7,8 +7,21 @@ curl -Lo lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/lates
 tar xf lazygit.tar.gz lazygit
 sudo mv lazygit /usr/bin/lg
 
+## setup silversearcher
+sudo apt install silversearcher-ag
+
+## setup hstr
+sudo add-apt-repository ppa:ultradvorka/ppa && sudo apt update
+sudo apt install hstr
+
+## install fzf
+git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf && ~/.fzf/install
+
+## install navi
+$ bash <(curl -sL https://raw.githubusercontent.com/denisidoro/navi/master/scripts/install)
+
 # setup terminator
-sudo apt update && apt install terminator
+sudo apt update && sudo apt install terminator
 mkdir -p ~/.config/terminator
 cp ~/giusebar-bash-config/terminator_config ~/.config/terminator/config
 

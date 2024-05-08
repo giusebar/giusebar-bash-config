@@ -4,11 +4,17 @@ alias lt='ls --human-readable --size -1 -S --classify'
 alias lgr='ls | grep'
 alias gh='history|grep'
 alias isinstalled='dpkg -l | grep'
+alias paux='ps aux | grep'
+alias diskusage='df -hl --total | grep total'
 
 ## useful IT commands
 alias netcat="nc -vz -w 3" # IP and PORT
 alias tr_port="mtr --tcp -n -r -c 5 -P" # PORT and IP
 alias ports="sudo ss -ltn"
+alias meminfo="free -m -l -t"
+
+# bash
+eval "$(navi widget bash)"
 
 ## docker commands
 new_docker() {
@@ -19,17 +25,26 @@ new_docker() {
     docker run $name_string -it --network=host -e DISPLAY -e QT_X11_NO_MITSHM=1 -e LOCAL_USER_ID=$(id -u) -v /tmp/.X11-unix:/tmp/.X11-unix:rw $1 bash
 }
 
-## easily add my ssh keys to a docker
+new_docker_privileged() {
+    name_string=""
+    if [ ! -z "$2" ] ; then
+       name_string="--name $2"
+    fi
+    docker run $name_string -it --privileged --network=host -e DISPLAY -e QT_X11_NO_MITSHM=1 -e LOCAL_USER_ID=$(id -u) -v /tmp/.X11-unix:/tmp/.X11-unix:rw $1 bash
+}
+
 add_docker_key()
 {
-    docker cp ~/.ssh/id_rsa $1:/home/user/.ssh
-    docker cp ~/.ssh/id_rsa.pub $1:/home/user/.ssh
+	docker exec $1 mkdir -p /home/user/.ssh/
+    docker cp ~/.ssh/github_id_rsa $1:/home/user/.ssh/
+    docker cp ~/.ssh/github_id_rsa.pub $1:/home/user/.ssh/
+	sudo sed -i '$ a\IdentityFile ~/.ssh/github_id_rsa' /etc/ssh/ssh_config
+}
 
-    docker exec $1 sh -c 'echo hello >>  /home/user/.ssh/authorized_keys'
-
-    docker exec $1 echo eval "$(ssh-agent -s)"
-    docker exec $1 sleep 1
-    docker exec $1 ssh-add
+## lxc user ssh
+lxc_ubuntu_user()
+{
+	lxc exec "$1" -- sudo --login --user ubuntu
 }
 
 ## multipass ssh key for X forwarding
