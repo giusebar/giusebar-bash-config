@@ -1,4 +1,4 @@
-alias bd="cd $OLDPWD"
+alias bd='cd $OLDPWD'
 alias lh='ls -d .* --color=auto'
 alias lt='ls --human-readable --size -1 -S --classify'
 alias lgr='ls | grep'
@@ -41,6 +41,14 @@ add_docker_key()
 	sudo sed -i '$ a\IdentityFile ~/.ssh/github_id_rsa' /etc/ssh/ssh_config
 }
 
+add_docker_key_esm()
+{
+	docker exec $1 mkdir -p /home/user/.ssh/
+    docker cp ~/.ssh/id_rsa $1:/home/user/.ssh/
+    docker cp ~/.ssh/id_rsa.pub $1:/home/user/.ssh/
+	sudo sed -i '$ a\IdentityFile ~/.ssh/id_rsa' /etc/ssh/ssh_config
+}
+
 ## lxc user ssh
 lxc_ubuntu_user()
 {
@@ -79,6 +87,11 @@ snap_commands() {
 
     echo "$commands_content"
 }
+
+function snap_common() { 
+	cd "/var/snap/$1/common" 
+}
+
 alias snapcraft_experimental="SNAPCRAFT_ENABLE_EXPERIMENTAL_EXTENSIONS=1 snapcraft"
 alias snapcraft_here_experimental="SNAPCRAFT_ENABLE_EXPERIMENTAL_EXTENSIONS=1 snapcraft_here"
 
