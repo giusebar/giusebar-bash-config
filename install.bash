@@ -23,7 +23,7 @@ $ bash <(curl -sL https://raw.githubusercontent.com/denisidoro/navi/master/scrip
 # setup terminator
 sudo apt update && sudo apt install terminator
 mkdir -p ~/.config/terminator
-cp ~/giusebar-bash-config/terminator_config ~/.config/terminator/config
+cp ~/giusebar-bash-config/terminator.config ~/.config/terminator/config
 
 # setup gitconfig
 if ! [ -e ~/.gitconfig ]; then
