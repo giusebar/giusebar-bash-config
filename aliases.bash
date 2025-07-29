@@ -14,7 +14,7 @@ alias ports="sudo ss -ltn"
 alias meminfo="free -m -l -t"
 
 # bash
-eval "$(navi widget bash)"
+#eval "$(navi widget bash)"
 
 ## docker commands
 new_docker() {

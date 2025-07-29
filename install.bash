@@ -2,10 +2,10 @@
 git clone https://github.com/magicmonty/bash-git-prompt.git ~/.bash-git-prompt --depth=1
 
 ## setup lazygit
-LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | grep -Po '"tag_name": "v\K[^"]*')
-curl -Lo lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/latest/download/lazygit_${LAZYGIT_VERSION}_Linux_x86_64.tar.gz"
+LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | \grep -Po '"tag_name": *"v\K[^"]*')
+curl -Lo lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/download/v${LAZYGIT_VERSION}/lazygit_${LAZYGIT_VERSION}_Linux_x86_64.tar.gz"
 tar xf lazygit.tar.gz lazygit
-sudo mv lazygit /usr/bin/lg
+sudo install lazygit -D -t /usr/local/bin/
 
 ## setup silversearcher
 sudo apt install silversearcher-ag
@@ -23,7 +23,8 @@ $ bash <(curl -sL https://raw.githubusercontent.com/denisidoro/navi/master/scrip
 # setup terminator
 sudo apt update && sudo apt install terminator
 mkdir -p ~/.config/terminator
-cp ~/giusebar-bash-config/terminator.config ~/.config/terminator/config
+cp ~/giusebar-bash-config/terminator.config ~/.config/terminator/
+mv ~/.config/terminator/terminator.config ~/.config/terminator/config
 
 # setup gitconfig
 if ! [ -e ~/.gitconfig ]; then
