@@ -6,6 +6,23 @@ alias gh='history|grep'
 alias isinstalled='dpkg -l | grep'
 alias paux='ps aux | grep'
 alias diskusage='df -hl --total | grep total'
+alias f="find . | grep "
+
+# alias chmod commands
+alias mx='chmod a+x'
+alias 000='chmod -R 000'
+alias 644='chmod -R 644'
+alias 666='chmod -R 666'
+alias 755='chmod -R 755'
+alias 777='chmod -R 777'
+
+# Alias's for archives
+alias mktar='tar -cvf'
+alias mkbz2='tar -cvjf'
+alias mkgz='tar -cvzf'
+alias untar='tar -xvf'
+alias unbz2='tar -xvjf'
+alias ungz='tar -xvzf'
 
 ## useful IT commands
 alias netcat="nc -vz -w 3" # IP and PORT
@@ -33,6 +50,10 @@ new_docker_privileged() {
     docker run $name_string -it --privileged --network=host -e DISPLAY -e QT_X11_NO_MITSHM=1 -e LOCAL_USER_ID=$(id -u) -v /tmp/.X11-unix:/tmp/.X11-unix:rw $1 bash
 }
 
+dockersh() {
+    docker exec -it $1 bash
+}
+
 add_docker_key()
 {
 	docker exec $1 mkdir -p /home/user/.ssh/
@@ -42,15 +63,16 @@ add_docker_key()
 }
 
 ## lxc user ssh
-lxc_ubuntu_user()
-{
-	lxc exec "$1" -- sudo --login --user ubuntu
+lxc_ubuntu_user() {
+  local container="$1"
+  local project="${2:-default}"
+  lxc exec "$container" --project "$project" -- sudo --login --user ubuntu
 }
 
 ## multipass ssh key for X forwarding
 multipass_setx()
 {
-	multipass exec $1 -- bash -c "echo `cat ~/.ssh/id_rsa.pub` >> ~/.ssh/authorized_keys"
+	multipass exec $1 -- bash -c "echo `cat ~/.ssh/id_ed25519.pub` >> ~/.ssh/authorized_keys"
 }
 
 ## clean up multipass snapcraft leftover
@@ -63,6 +85,39 @@ multipass_snapcraft_clean() {
             multipass delete --purge "$instance"
         fi
     done <<< "$instances"
+}
+
+mcp() {
+    local file="$1"
+    local dest="${2:-/home/ubuntu/}"
+    local instance="$3"
+
+    if [[ -z "$file" ]]; then
+        echo "❌ Usage: mcp <local-file> [remote-path] [instance]"
+        return 1
+    fi
+
+    if [[ ! -e "$file" ]]; then
+        echo "❌ Error: File '$file' does not exist."
+        return 1
+    fi
+
+    # Prompt for instance if not provided
+    if [[ -z "$instance" ]]; then
+        echo "🖥  Available Multipass instances:"
+        multipass list | awk 'NR==1 || /Running/ { print $1 }'
+        read -rp "👉 Enter instance name: " instance
+    fi
+
+    # Ensure trailing slash
+    dest="${dest%/}/"
+
+    echo "📤 Transferring '$file' → ${instance}:${dest}"
+    if [[ -d "$src" ]]; then
+        multipass transfer --recursive "$src" "${instance}:${dest}"
+    else
+        multipass transfer "$src" "${instance}:${dest}"
+    fi
 }
 
 ## work prodstack access
@@ -126,3 +181,31 @@ cpp()
 		}
 	END { print "" }' total_size=$(stat -c '%s' "${1}") count=0
 }
+
+# Copy and go to the directory
+cpg ()
+{
+	if [ -d "$2" ];then
+		cp $1 $2 && cd $2
+	else
+		cp $1 $2
+	fi
+}
+
+# Move and go to the directory
+mvg ()
+{
+	if [ -d "$2" ];then
+		mv $1 $2 && cd $2
+	else
+		mv $1 $2
+	fi
+}
+
+# Create and go to the directory
+mkdirg ()
+{
+	mkdir -p $1
+	cd $1
+}
+

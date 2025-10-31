@@ -1,4 +1,4 @@
-## setup bash-git-prompt
+# ## setup bash-git-prompt
 git clone https://github.com/magicmonty/bash-git-prompt.git ~/.bash-git-prompt --depth=1
 
 ## setup lazygit
@@ -9,6 +9,9 @@ sudo install lazygit -D -t /usr/local/bin/
 
 ## setup silversearcher
 sudo apt install silversearcher-ag
+
+## install duf
+sudo apt install duf
 
 ## setup hstr
 sudo add-apt-repository ppa:ultradvorka/ppa && sudo apt update
