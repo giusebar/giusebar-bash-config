@@ -34,5 +34,11 @@ if ! [ -e ~/.gitconfig ]; then
     ln -s  ~/giusebar-bash-config/.gitconfig ~/
 fi
 
+# Install bin scripts
+bash install_bin.bash
+
+# Install Obsidian and vault
+bash install_obsidian.sh
+
 # source stuff
 echo "source ~/giusebar-bash-config/source.bash" >> ~/.bashrc
