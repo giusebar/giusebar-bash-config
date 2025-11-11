@@ -113,10 +113,10 @@ mcp() {
     dest="${dest%/}/"
 
     echo "📤 Transferring '$file' → ${instance}:${dest}"
-    if [[ -d "$src" ]]; then
-        multipass transfer --recursive "$src" "${instance}:${dest}"
+    if [[ -d "$file" ]]; then
+        multipass transfer --recursive "$file" "${instance}:${dest}"
     else
-        multipass transfer "$src" "${instance}:${dest}"
+        multipass transfer "$file" "${instance}:${dest}"
     fi
 }
 
