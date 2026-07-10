@@ -75,4 +75,10 @@ if ! grep -Fxq "source ~/giusebar-bash-config/source.bash" ~/.bashrc; then
   log "Added source line to ~/.bashrc"
 fi
 
+# setup opencode config
+log "Setting up opencode skills..."
+mkdir -p "$HOME/.config/opencode"
+ln -sfn "$(cd "$(dirname "$0")" && pwd)/opencode/skills" "$HOME/.config/opencode/skills"
+ln -sf "$(cd "$(dirname "$0")" && pwd)/opencode/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
+
 log "Computer has been successfully giusebarified. ✅"
