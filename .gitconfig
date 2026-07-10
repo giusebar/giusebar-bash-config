@@ -1,7 +1,7 @@
 [user]
 	email = giuseppe.barbieri@canonical.com
 	name = Giuseppe Barbieri
-	signingkey = AB6F3369BDC2D1A5
+	signingkey = 74EE7C8C67DF9736
 
 [url "git+ssh://giusebar18@git.launchpad.net/"]
         insteadof = lp:
@@ -9,3 +9,8 @@
 	gpgsign = true
 [core]
 	editor = code --wait
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
