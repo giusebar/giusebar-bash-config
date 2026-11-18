@@ -76,9 +76,12 @@ if ! grep -Fxq "source ~/giusebar-bash-config/source.bash" ~/.bashrc; then
 fi
 
 # setup opencode config
-log "Setting up opencode skills..."
+log "Setting up opencode config..."
+OPENCODE_SRC="$(cd "$(dirname "$0")" && pwd)/opencode"
 mkdir -p "$HOME/.config/opencode"
-ln -sfn "$(cd "$(dirname "$0")" && pwd)/opencode/skills" "$HOME/.config/opencode/skills"
-ln -sf "$(cd "$(dirname "$0")" && pwd)/opencode/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
+ln -sfn "$OPENCODE_SRC/skills" "$HOME/.config/opencode/skills"
+ln -sfn "$OPENCODE_SRC/agents" "$HOME/.config/opencode/agents"
+ln -sf "$OPENCODE_SRC/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
+ln -sf "$OPENCODE_SRC/opencode.jsonc" "$HOME/.config/opencode/opencode.jsonc"
 
 log "Computer has been successfully giusebarified. ✅"
