@@ -27,11 +27,22 @@ skills:
   working on snapcraft itself (`snapcraft-packaging`,
   `snapcraft-spread-multipass`).
 
+## Borrowed skills (not mine, kept for attribution/licensing)
+
+- `grill-me` / `grilling` — interviews you about a plan round-by-round until
+  nothing is assumed, before any code gets written. By Matt Pocock
+  ([mattpocock/skills](https://github.com/mattpocock/skills), MIT).
+- `handoff` — compacts a session into a doc so a fresh session/agent can pick
+  up the work. By Matt Pocock (same repo, MIT).
+- `stop-slop` — strips AI writing tells (em dashes, throat-clearing, filler)
+  from generated prose. By Hardik Pandya
+  ([hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop), MIT).
+
 ## Layout
 
 ```
 agents/   custom agents (design-arch, design-ui, snap-robotics, snapcraft-dev)
-skills/   the 5 snapcraft/ROS2 skills backing the two snap agents
+skills/   the 5 snapcraft/ROS2 skills, plus borrowed grill-me/handoff/stop-slop
 AGENTS.md hardware-access safety protocol (container environment)
 opencode.jsonc  plugin config (ponytail)
 ```
