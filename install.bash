@@ -81,6 +81,7 @@ OPENCODE_SRC="$(cd "$(dirname "$0")" && pwd)/opencode"
 mkdir -p "$HOME/.config/opencode"
 ln -sfn "$OPENCODE_SRC/skills" "$HOME/.config/opencode/skills"
 ln -sfn "$OPENCODE_SRC/agents" "$HOME/.config/opencode/agents"
+ln -sfn "$OPENCODE_SRC/commands" "$HOME/.config/opencode/commands"
 ln -sf "$OPENCODE_SRC/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
 ln -sf "$OPENCODE_SRC/opencode.jsonc" "$HOME/.config/opencode/opencode.jsonc"
 

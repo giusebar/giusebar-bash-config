@@ -15,7 +15,14 @@ solves the task, and adds review/audit/debt-tracking skills
 - `design-ui`: UI/UX review — layout, accessibility, consistency with the
   existing design system, can sketch mockups.
 
-## 3. Robotics packaging — `snap-robotics` / `snapcraft-dev` agents
+## 3. Ship pipeline — `ship` agent + `/ship` command
+
+`ship` orchestrates explore → plan (adversarially reviewed) → implement →
+review → commit, via subagents `ship-explore`, `ship-plan`, `ship-adversary`,
+`ship-review-opus`, `ship-review-sol`. Run with `/ship <task>` (cost estimate:
+`/ship-cost`).
+
+## 4. Robotics packaging — `snap-robotics` / `snapcraft-dev` agents
 
 Snap packaging splits into two different jobs, each with its own agent and
 skills:
@@ -41,7 +48,9 @@ skills:
 ## Layout
 
 ```
-agents/   custom agents (design-arch, design-ui, snap-robotics, snapcraft-dev)
+agents/   custom agents (design-arch, design-ui, ship + ship-*, snap-robotics,
+          snapcraft-dev)
+commands/ slash commands (ship, ship-cost)
 skills/   the 5 snapcraft/ROS2 skills, plus borrowed grill-me/handoff/stop-slop
 AGENTS.md hardware-access safety protocol (container environment)
 opencode.jsonc  plugin config (ponytail)

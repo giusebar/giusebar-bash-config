@@ -72,44 +72,20 @@ lxc_ubuntu_user() {
 ## multipass ssh key for X forwarding
 multipass_add_git_key()
 {
-    local instance="$1"
-    local git_host="${2:-github.com}"
-    local remote_user="${3:-ubuntu}"
-    local ssh_dir="/home/${remote_user}/.ssh"
-    local identity_file=""
-    local public_key=""
-    local remote_key_name=""
-
-    if [[ -z "$instance" ]]; then
-        echo "Usage: multipass_add_git_key <instance> [git-host] [remote-user]"
+    if [[ -z "$1" ]]; then
+        echo "Usage: multipass_add_git_key <instance>"
         return 1
     fi
 
-    while read -r _ candidate; do
-        candidate="${candidate/#\~/$HOME}"
-        if [[ "$candidate" != "none" && -f "$candidate" ]]; then
-            identity_file="$candidate"
-            break
-        fi
-    done < <(ssh -G "$git_host" 2>/dev/null | awk '/^identityfile / { print $1, $2 }')
-
-    if [[ -z "$identity_file" ]]; then
-        echo "Could not resolve a local SSH identity for ${git_host}. Configure one in ~/.ssh/config or with your default SSH keys."
+    if [[ ! -f ~/.ssh/id_ed25519 || ! -f ~/.ssh/id_ed25519.pub ]]; then
+        echo "Missing ~/.ssh/id_ed25519 or ~/.ssh/id_ed25519.pub"
         return 1
     fi
 
-    public_key="${identity_file}.pub"
-    if [[ ! -f "$public_key" ]]; then
-        echo "Missing public key ${public_key}"
-        return 1
-    fi
-
-    remote_key_name="$(basename "$identity_file")"
-
-    multipass exec "$instance" -- mkdir -p "$ssh_dir"
-    multipass transfer "$identity_file" "$instance:${ssh_dir}/${remote_key_name}"
-    multipass transfer "$public_key" "$instance:${ssh_dir}/${remote_key_name}.pub"
-    multipass exec "$instance" -- bash -c "chmod 700 ~/.ssh && chmod 600 ~/.ssh/${remote_key_name} && chmod 644 ~/.ssh/${remote_key_name}.pub && grep -qxF 'Host ${git_host}' ~/.ssh/config 2>/dev/null || printf 'Host ${git_host}\n    IdentityFile ~/.ssh/${remote_key_name}\n' >> ~/.ssh/config && chmod 600 ~/.ssh/config"
+    multipass exec "$1" -- mkdir -p /home/ubuntu/.ssh/
+    multipass transfer ~/.ssh/github_id_rsa "$1:/home/ubuntu/.ssh/github_id_rsa"
+    multipass transfer ~/.ssh/github_id_rsa.pub "$1:/home/ubuntu/.ssh/github_id_rsa.pub"
+    multipass exec "$1" -- bash -c "chmod 700 ~/.ssh && chmod 600 ~/.ssh/github_id_rsa && chmod 644 ~/.ssh/github_id_rsa.pub && grep -qxF 'IdentityFile ~/.ssh/github_id_rsa' ~/.ssh/config 2>/dev/null || { mkdir -p ~/.ssh && printf 'Host *\n    IdentityFile ~/.ssh/github_id_rsa\n' >> ~/.ssh/config; } && chmod 600 ~/.ssh/config"
 }
 
 multipass_setx()
