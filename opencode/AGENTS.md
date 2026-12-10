@@ -1,16 +1,24 @@
-# Workshop Container Environment Instructions
+## Commit signature
 
-This may run inside a Linux container with no default access to hardware:
-displays (X11/Wayland), GPUs, cameras, audio, or USB.
+Any commit an AI agent creates must include these git trailers in the commit
+message, each on its own line, with the actual model name substituted in:
 
-**Protocol for any hardware-dependent task:**
-1. Detect first. Don't assume a resource is available.
-   - Display: `$DISPLAY`/`$WAYLAND_DISPLAY` env vars, `/tmp/.X11-unix/`
-   - GPU: `/dev/dri/*` (Intel/AMD), `/dev/nvidia*` (NVIDIA)
-   - Camera: `/dev/video*`
-   - Audio: `$PULSE_SERVER`, or a PipeWire socket in `$XDG_RUNTIME_DIR`
-   - USB: `/dev/bus/usb/*`
-2. If missing but required: stop, state exactly what's missing and why it's
-   needed, note whether container reconfiguration is needed, and wait for the
-   user. Never fall back to a headless/stub implementation silently, and never
-   improvise instead.
+```
+model: <model-name>
+Co-authored-by: OpenCode
+```
+
+## Commit message conciseness
+
+Keep commit messages short: a one-line summary plus, if needed, a few bullet
+points on *what* changed and *why*. Don't narrate verification details,
+caveats, or test results in the commit message.
+
+## Infeasible work
+
+When part of a task can't be done (missing credentials, store-dashboard-only
+settings, no safe licensed asset, needs a real device, etc.), don't leave a
+"follow-up"/"not done here"/TODO note about it in the README or in code
+comments. State it only in your reply to the user (and, if the task tracker
+is reachable, as a ticket/issue). Code and docs should describe the shipped
+result, not a list of things that are missing from it.
