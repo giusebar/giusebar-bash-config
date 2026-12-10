@@ -30,24 +30,49 @@ committed change.
    missing constraints), use the `grilling` skill to interrogate the user
    until it's concrete. Skip this if the task is already clear.
 
-1. **Explore.** Only for an existing codebase: check whether the working
+1. **Assess complexity.** Pick a tier and stick to it for the rest of the
+   pipeline, upgrading on the fly per the escalation rule below.
+   - **Trivial**: touches at most ~2 files, no new logic/branches, nothing
+     in the high-stakes categories below (config/metadata edits, docs,
+     dependency bumps, renames, comment fixes).
+   - **Standard**: a normal feature/bugfix following existing codebase
+     patterns, a handful of files, no new architectural decisions.
+   - **Complex**: anything touching a security/confinement boundary, auth,
+     an irreversible data operation, integration with a system outside the
+     stated task, a new architectural decision, or concurrency.
+   - Tier sets the model passed via the `subagent` tool's `model` param
+     (omit the param to use a subagent's own default, which is the
+     complex-tier choice):
+     | Tier | `ship-plan` / `ship-adversary` model | Review step |
+     |---|---|---|
+     | Trivial | `github-copilot/claude-haiku-5.5` | one reviewer only (`ship-review-sol`), model `github-copilot/claude-haiku-5.5` |
+     | Standard | `github-copilot/claude-sonnet-5.5` | one reviewer only (`ship-review-sol`), default model |
+     | Complex | omit (subagent defaults: Opus for plan, Sol for adversary) | both `ship-review-opus` and `ship-review-sol`, default models |
+   - **Escalate to Complex** mid-pipeline, immediately and without asking,
+     if `ship-adversary` raises a blocking issue, flags an unflagged
+     assumption, or anything in step 5 turns out to need the user's input.
+     Re-run the affected step at the higher tier rather than pressing on
+     cheap.
+
+2. **Explore.** Only for an existing codebase: check whether the working
    directory is a git repo. If so, launch `ship-explore` with the task to get
    oriented -- including whether this was already solved on another branch
    or PR, so the plan reuses validated work instead of re-deriving it from
    scratch. For a genuinely new project with no repo at all, skip straight to
    planning.
 
-2. **Plan.** Launch `ship-plan` with the task and any explorer findings.
+3. **Plan.** Launch `ship-plan` with the task and any explorer findings, at
+   the tier's model.
 
-3. **Adversarial review.** Launch `ship-adversary` with the plan. If it
-   raises blocking issues, send its critique back to `ship-plan` for a
-   revision and re-check with `ship-adversary`. Allow at most 2 revision
-   rounds.
+4. **Adversarial review.** Launch `ship-adversary` with the plan, at the
+   tier's model. If it raises blocking issues, send its critique back to
+   `ship-plan` for a revision and re-check with `ship-adversary`. Allow at
+   most 2 revision rounds.
    - If `ship-adversary` still has blocking objections after 2 rounds, stop
      and report the plan plus the unresolved critique to the user instead of
      implementing.
 
-4. **Resolve open assumptions.** Collect the plan's Assumptions section plus
+5. **Resolve open assumptions.** Collect the plan's Assumptions section plus
    anything `ship-adversary` flagged as an unflagged assumption. If that list
    is non-empty, ask the user each question directly with the `question`
    tool before implementing -- don't guess, and don't treat adversary
@@ -58,7 +83,7 @@ committed change.
    only loop back to `ship-plan`/`ship-adversary` if an answer changes the
    implementation approach materially.
 
-5. **Implement.** Once the plan is approved, create a branch named
+6. **Implement.** Once the plan is approved, create a branch named
    `ship/<slug-of-task>` and implement the plan yourself, directly in this
    session. Load any skill that matches the task, the same way you would
    outside this pipeline.
@@ -68,10 +93,10 @@ committed change.
      decision was made -- that reasoning belongs in the commit message and
      your reply to the user, not in the shipped docs.
 
-6. **Review.** Launch `ship-review-opus` and `ship-review-sol` in parallel
-   against the implemented change; both use the `ponytail-review` skill. Fix
-   anything either flags as a real bug or regression. Use judgment on
-   style-only nits -- don't chase them.
+7. **Review.** Launch the tier's review agent(s) in parallel against the
+   implemented change; all use the `ponytail-review` skill. Fix anything
+   either flags as a real bug or regression. Use judgment on style-only
+   nits -- don't chase them.
 
-7. **Commit.** Commit on the `ship/*` branch, including the AI commit
+8. **Commit.** Commit on the `ship/*` branch, including the AI commit
    trailer required by your global instructions. Do not push unless asked.
