@@ -28,7 +28,7 @@ Snap packaging splits into two different jobs, each with its own agent and
 skills:
 
 - `snap-robotics`: packaging/hardening a ROS 2 application as a strict-
-  confinement snap (`snap-build`, `snap-jetson-gpu`,
+  confinement snap (`snap-build`, `snap-nvidia-gpu`,
   `snap-production-readiness`).
 - `snapcraft-dev`: general-purpose snap packaging for any language, and
   working on snapcraft itself (`snapcraft-packaging`,
